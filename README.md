@@ -2,7 +2,7 @@
 
 > **English** | [한국어 (Korean)](./README.ko.md)
 
-### Fast, Ad-Free, 16-Language Image Viewer & Quick Editor — Built for **Vibe Coding, Live Coding & Everyday Creators**
+### Fast, Ad-Free, 18-Language Image Viewer & Quick Editor — Built for **Vibe Coding, Live Coding & Everyday Creators**
 
 **ONGI Image Viewer** is a clean, lightweight, 100% free desktop & browser image viewer with instant cropping, resizing, color filters, callout bubbles, batch export, print layout preview, and detachable floating tool windows.
 
@@ -15,8 +15,19 @@
 - **Zero Ads, Zero Bloat**: Free for individuals, schools, public agencies, and companies.
 - **Vibe Coding & Design Ready**: Inspect UI mockups at 1:1 pixel zoom, toggle transparency checkerboard grid, add quick callout bubbles, crop by exact aspect ratios (`1:1`, `16:9`, `9:16`, `4:5`, `4:3`), resize by pixel dimensions, and copy/export cleanly.
 - **Detachable Independent Tool Windows**: Open View, Edit/Crop, Filters, Bubbles, Print, Save, and Settings as separate floating windows — ideal for multi-monitor setups and Live Coding demos.
-- **16 Built-in Languages & 5 Color Themes**: Switch languages and color themes (`Light`, `Dark`, `Blue`, `Green`, `Warm`) instantly.
+- **18 Built-in Languages & 5 Color Themes**: Switch across **18 languages** and 5 color themes (`Light`, `Dark`, `Blue`, `Green`, `Warm`) instantly without restarting.
 - **Runs Anywhere**: Available as both a **Windows Desktop Installer (`.exe`)** and a **single-file offline Browser Edition (`.html`)**.
+
+---
+
+## Supported Languages (18 Languages — Instant Live Switching)
+
+| Region / Group | Languages |
+| :--- | :--- |
+| **East Asia** | 한국어 *(Korean)* · 日本語 *(Japanese)* · 简体中文 *(Simplified Chinese)* |
+| **Global / Americas** | English · Español *(Spanish)* · Português *(Portuguese)* |
+| **Europe** | Français *(French)* · Deutsch *(German)* · Italiano *(Italian)* · Русский *(Russian)* · Türkçe *(Turkish)* · Svenska *(Swedish)* · Norsk bokmål *(Norwegian Bokmål)* · Latina *(Latin)* |
+| **South & Southeast Asia** | हिन्दी *(Hindi)* · Bahasa Indonesia *(Indonesian)* · Tiếng Việt *(Vietnamese)* · ไทย *(Thai)* |
 
 ---
 
