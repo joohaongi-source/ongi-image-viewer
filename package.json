@@ -1,0 +1,34 @@
+{
+  "name": "ongi-image-viewer",
+  "productName": "ONGI Image Viewer",
+  "version": "0.2.10",
+  "private": true,
+  "description": "ONGI image viewer and photo editor",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build-viewer.cjs",
+    "start": "electron .",
+    "make": "node make-astryx.cjs"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.17",
+    "@astryxdesign/core": "0.7.17",
+    "@astryxdesign/theme-butter": "0.7.17",
+    "@electron-forge/cli": "7.11.2",
+    "@electron-forge/maker-squirrel": "7.11.2",
+    "@electron/asar": "3.4.1",
+    "electron": "45.4.1",
+    "electron-winstaller": "5.4.4",
+    "lucide-react": "1.84.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "config": {
+    "forge": "./forge.config.cjs"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "1.0.1"
+  },
+  "author": "ONGI",
+  "license": "SEE LICENSE IN ONGI-LICENSE.txt"
+}

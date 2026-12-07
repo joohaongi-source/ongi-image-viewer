@@ -1,0 +1,47 @@
+<header class="viewer-toolbar" aria-label="ONGI">
+  <strong class="viewer-brand">ONGI <span>Image Viewer</span></strong>
+    <button type="button" id="btn-open-files" data-i18n="open">사진 열기</button>
+  <div class="primary-tools">
+
+    <button type="button" data-pop="view" id="free-view-menu" data-i18n="view">보기</button>
+    <button type="button" data-pop="edit" id="viewer-edit" data-i18n="edit">편집·크롭</button>
+    <button type="button" data-pop="filter" id="free-filter-menu" data-i18n="filter">감성필터</button>
+    <button type="button" data-pop="bubble" id="free-bubble-menu" data-i18n="bubble">말풍선</button>
+    <button type="button" id="btn-action-rename" data-i18n="rename">이름 변경</button>
+    <button type="button" id="btn-open-print" data-i18n="print">인쇄</button>
+    <button type="button" id="btn-action-save" data-i18n="save">저장</button>
+  </div>
+  <button type="button" data-pop="favorites" id="free-favorites-menu" data-i18n="favorites">☆ 툴바</button>
+  <button type="button" id="btn-open-settings" data-i18n="settings">환경설정</button>
+  <input type="file" id="file-input-multi" accept="image/*" multiple hidden />
+  <input type="file" id="file-input-folder" accept="image/*" webkitdirectory directory multiple hidden />
+  <button type="button" id="free-help-button" data-i18n="help">도움말</button>
+  <dialog id="free-help" aria-labelledby="manual-title">
+    <header><h2 id="manual-title" data-i18n="help">도움말</h2><form method="dialog"><button autofocus data-i18n="close">닫기</button></form></header>
+    <div class="manual-sections"><section><h3 data-i18n="open"></h3><p data-i18n="helpNav"></p><p data-i18n="helpZoom"></p></section>
+<section><h3 data-i18n="favorites"></h3><p data-i18n="helpPin"></p></section>
+<section><h3 data-i18n="filter"></h3><p data-i18n="helpFilter"></p></section>
+<section><h3 data-i18n="edit"></h3><p data-i18n="helpCrop"></p></section>
+<section><h3 data-i18n="bubble"></h3><p data-i18n="helpBubble"></p><p data-i18n="helpLocalBubble"></p></section>
+<section><h3 data-i18n="save"></h3><p data-i18n="helpSave"></p></section>
+<section><h3 data-i18n="settings"></h3><p data-i18n="helpWindow"></p><p id="help-browser" data-i18n="helpPopup"></p><p data-i18n="helpLanguage"></p></section><section><h3>© 2026 ONGI</h3><p data-i18n="usageTerms"></p></section></div>
+  </dialog>
+  <div class="viewing-toolbar">
+    <div class="photo-commands" role="group" aria-label="Zoom and rotation">
+      <div class="command-strip">
+        <button type="button" data-command="zoomOut">−</button>
+        <span id="toolbar-zoom-value" class="zoom-readout"></span>
+        <button type="button" data-command="zoomIn">+</button>
+        <button type="button" data-command="fit" data-i18n="shortFit" class="group-start">맞춤</button>
+        <button type="button" data-command="actual">1:1</button>
+        <button type="button" data-command="rotateL" class="group-start">↺ 90°</button>
+        <button type="button" data-command="rotateR">↻ 90°</button>
+        <button type="button" data-command="flipH" class="group-start">⇄</button>
+        <button type="button" data-command="flipV">⇅</button>
+        <button type="button" data-command="menu-btn-toggle-checker" class="group-start">▦</button>
+      </div>
+      <button type="button" class="strip-slides" data-command="slides">▶ 슬라이드쇼</button>
+    </div>
+    <nav id="top-favorites" class="top-favorites" aria-label="Favorites"></nav>
+  </div>
+</header>

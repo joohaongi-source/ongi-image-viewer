@@ -1,0 +1,102 @@
+#settings-modal {
+  background: #0d0b0acf;
+  backdrop-filter: blur(5px);
+}
+
+#desktop-top-option[hidden] { display: none; }
+
+.settings-window {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  border-color: #4e3d34;
+  border-radius: 16px;
+  box-shadow: 0 24px 88px #0009;
+}
+
+.settings-window > div:first-child {
+  padding: 12px 18px;
+  border-color: #44362f;
+  background: linear-gradient(110deg, #30241f, #211d1b 65%);
+}
+
+.settings-window #btn-close-settings {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #534238;
+  border-radius: 7px;
+  color: #eed5c6;
+}
+
+.settings-window #btn-close-settings:hover { background: #463229; }
+
+.settings-window .settings-layout {
+  min-height: 0;
+  min-width: 0;
+  grid-template-columns: 170px minmax(0, 1fr);
+}
+
+.settings-window .settings-nav {
+  padding: 10px;
+  border-color: #3c312b;
+  background: #211d1b;
+}
+
+.settings-window .settings-nav-btn { border-radius: 8px; white-space: nowrap; }
+.settings-window .settings-nav-btn.active {
+  border-color: #925132;
+  background: #472b21;
+  color: #ffdbc3;
+}
+
+.settings-window .settings-content { padding: 20px; background: #1a1817; }
+.settings-window .settings-page { min-height: 350px; }
+.settings-window .settings-page h4 {
+  padding: 0 0 9px;
+  border-bottom: 1px solid #4b3930;
+  background: transparent;
+  color: #ffe1cd;
+  font-size: 16px;
+}
+
+.settings-window .settings-help { color: #bfb1a9; }
+.settings-window .settings-option, .settings-window .settings-field { border-color: #3c312b; }
+.settings-window input[type="checkbox"] { accent-color: #ed8750; }
+.settings-window .settings-field select, .settings-window .assoc-grid, .settings-window .settings-note {
+  border-color: #4a3a32;
+  border-radius: 8px;
+  background: #24201e;
+}
+
+.settings-window .settings-note { color: #cbbdb3; }
+.settings-window .assoc-grid {
+  min-height: 0;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+}
+
+.settings-window .settings-footer { border-color: #3c312b; background: #211d1b; }
+.settings-window .assoc-toolbar button, .settings-window .settings-footer button {
+  border-color: #58463c;
+  border-radius: 7px;
+  background: #2c2522;
+}
+
+.settings-window .settings-footer #btn-save-settings-now {
+  border-color: #ff9f69;
+  background: #ff9f69;
+  color: #241810;
+}
+
+.settings-window button:focus-visible, .settings-window input:focus-visible, .settings-window select:focus-visible {
+  outline: 2px solid #ffad7c;
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .settings-window .settings-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .settings-window .settings-nav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid #3c312b; }
+  .settings-window .settings-content { padding: 13px; }
+}

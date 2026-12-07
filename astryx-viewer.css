@@ -1,0 +1,36 @@
+/* Butter의 색과 형태를 기존 캔버스와 독립 도구창에도 연결한다. */
+:root[data-free-theme=oat] {
+  --page:var(--color-background-body); --photo:var(--color-background-muted);
+  --panel:var(--color-background-surface); --panel-2:var(--color-background-body);
+  --ink:var(--color-text-primary); --muted:var(--color-text-secondary);
+  --line:var(--color-border-emphasized); --accent:var(--color-accent);
+  --active:var(--color-background-blue); --on-accent:var(--color-on-accent);
+}
+.viewer-toolbar {padding:.5rem clamp(.5rem,1.2vw,1.25rem);gap:.25rem .55rem;box-shadow:none}
+.viewer-brand {display:inline-flex;align-items:center;gap:.3em;color:var(--ink);font-size:1.15rem;font-weight:800;letter-spacing:-.04em}
+.viewer-brand svg {color:var(--accent);width:1.4em;height:1.4em}
+.viewer-brand small {font:600 .72rem/1 system-ui;letter-spacing:.02em;color:var(--muted);align-self:center}
+.viewer-toolbar .primary-tools {flex-wrap:wrap;gap:.15rem}
+.viewer-toolbar .astryx-button,#empty-dropzone .astryx-button {font-family:inherit;border-radius:var(--radius-element);color:var(--ink);background:transparent;border:1px solid transparent;box-shadow:none}
+.viewer-toolbar .astryx-button:hover {background:var(--active);color:var(--ink)}
+#btn-open-files.astryx-button,#btn-empty-open.astryx-button {color:var(--on-accent);background:var(--accent);padding-inline:1em}
+.viewing-toolbar {padding-block-start:.375rem;gap:.4rem .8rem}
+.viewer-toolbar .command-strip {background:var(--panel);border-color:var(--line);border-radius:var(--radius-element)}
+.viewer-toolbar .top-favorites button,.viewer-toolbar .strip-slides {background:var(--panel-2);border-radius:var(--radius-element)}
+#viewport-stage:not(.checkerboard-bg) {background-color:var(--photo)}
+#viewport-stage:has(#empty-dropzone:not(.hidden)) {background-color:var(--photo);background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1.2px);background-size:1.1rem 1.1rem}
+#empty-dropzone {box-sizing:border-box;position:relative;max-width:min(31rem,94%);padding:clamp(1.3rem,4vw,3.1rem);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-container);box-shadow:var(--shadow-low)}
+#empty-dropzone .photo-mark {display:grid;place-items:center;margin:0 auto 1rem;width:3.75rem;height:3.1rem;transform:rotate(-6deg);background:var(--active);border:1px solid var(--accent);border-radius:var(--radius-element);box-shadow:.23rem .24rem 0 var(--panel),.28rem .30rem 0 var(--line);color:var(--accent)}
+#empty-dropzone .photo-mark svg {height:1.8rem;width:1.8rem}
+#empty-dropzone h2 {font-size:clamp(1.3rem,2.6vw,2.05rem);letter-spacing:-.05em;line-height:1.2}
+#empty-dropzone p {font-size:.94rem;margin:.55rem 0 1rem}
+#empty-dropzone .astryx-button {height:auto;min-height:2.35rem;padding:.45rem .8rem;font-weight:650}
+#empty-dropzone #btn-empty-sample {border-color:var(--line);background:var(--panel)}
+#empty-dropzone button:focus-visible,.viewer-toolbar button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.free-popup,.detached-tools .popup-body,.detached-tools .settings-window {color:var(--ink);background:var(--panel)}
+.free-popup {border-radius:var(--radius-container);box-shadow:var(--shadow-med)}
+.free-popup .popup-heading {background:var(--panel-2);border-block-start:.18rem solid var(--accent)}
+#free-filter .filter-card {border:1px solid var(--line);background:var(--panel);border-radius:var(--radius-element)}
+#free-filter .filter-card[aria-pressed=true] {border-color:var(--accent);background:var(--active)}
+@media(max-width:42rem) {.viewer-brand small{display:none}.viewer-toolbar{gap:.2rem}.viewer-toolbar .primary-tools{flex:1 1 auto}.viewing-toolbar{margin:0}}
+@media(max-height:32rem) {#empty-dropzone{padding:.75rem 1rem}#empty-dropzone .photo-mark{display:none}}

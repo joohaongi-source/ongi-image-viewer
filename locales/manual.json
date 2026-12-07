@@ -1,0 +1,106 @@
+{
+  "language": [
+    "언어",
+    "Language"
+  ],
+  "help": [
+    "도움말",
+    "Help"
+  ],
+  "close": [
+    "닫기",
+    "Close"
+  ],
+  "open": [
+    "사진 열기",
+    "Open photo"
+  ],
+  "helpNav": [
+    "사진 열기로 사진을 고른 뒤 사진 양옆 화살표로 넘기고 상단에서 확대·축소와 맞춤을 조절하세요.",
+    "Choose Open photo, use the arrows beside the photo to browse, and the toolbar to zoom or fit."
+  ],
+  "helpZoom": [
+    "화면 맞춤은 사진 전체를 보여줍니다. +와 − 또는 확대·축소로 설정한 마우스 휠을 쓰면 배율이 5%포인트씩 변합니다. 1:1은 100%입니다.",
+    "Fit shows the whole photo. Use + and − or the zoom wheel to change the scale by 5 percentage points. Choose 1:1 for 100%."
+  ],
+  "favorites": [
+    "툴바",
+    "Toolbar"
+  ],
+  "helpPin": [
+    "툴바를 열어 원하는 항목을 체크하거나 메뉴를 우클릭해 등록하세요. 등록한 버튼을 우클릭하면 순서를 바꾸거나 해제할 수 있습니다. 사진을 우클릭하면 인쇄·편집·필터·저장이 열립니다.",
+    "Open Toolbar and check a command, or right-click a menu to pin it. Right-click a pinned button to reorder or remove it. Right-click the photo for Print, Edit, Filters or Save."
+  ],
+  "filter": [
+    "감성필터",
+    "Filters"
+  ],
+  "helpFilter": [
+    "분류에서 필터 이름을 누르면 열어 둔 사진에 바로 적용됩니다. 보정 초기화를 누르면 색감 보정을 지울 수 있습니다.",
+    "Choose a filter name to see the effect on your open photo. Use Reset edits to clear color adjustments."
+  ],
+  "edit": [
+    "편집·크롭",
+    "Edit & crop"
+  ],
+  "helpCrop": [
+    "편집·크롭에서 크롭 영역을 켜고 사진 위에서 원하는 영역을 고른 뒤 크롭 적용을 누르세요.",
+    "Open Edit & crop, choose Start crop, select a region on the photo and choose Apply crop."
+  ],
+  "bubble": [
+    "말풍선",
+    "Speech bubbles"
+  ],
+  "helpBubble": [
+    "사진을 열고 말풍선을 누르세요. 위에서 말풍선을 고르고 아래에서 대사, 모양, 색, 크기를 바꾸세요. 새 말풍선 추가로 대사를 하나 더 넣을 수 있습니다.",
+    "Open a photo and choose Speech bubbles. Select a bubble at the top, then edit its text, shape, colors and size below. Choose Add bubble for another one."
+  ],
+  "save": [
+    "저장",
+    "Save"
+  ],
+  "helpSave": [
+    "저장에서 파일 이름과 형식을 고르고 현재 사진을 저장하세요. 종이에 출력하려면 인쇄에서 미리보기를 확인한 뒤 인쇄를 누르세요.",
+    "Open Save, choose a filename and format, then save the current photo. For a paper copy, open Print, check the preview and choose Print."
+  ],
+  "settings": [
+    "환경설정",
+    "Preferences"
+  ],
+  "helpWindow": [
+    "편집과 필터 창은 함께 열 수 있습니다. 제목 표시줄을 끌어 옮기고 모서리로 크기를 조절하세요. 환경설정에서 창 안 편집으로 전환할 수 있습니다.",
+    "Open Edit and Filters together. Drag their title bars to move them and their edges to resize. Switch to in-window editing in Preferences."
+  ],
+  "helpPopup": [
+    "브라우저가 새 창을 차단하면 이 파일에 팝업을 허용하고 메뉴를 다시 누르세요.",
+    "If your browser blocks a tool window, allow pop-ups for this file and choose the menu again."
+  ],
+  "helpLanguage": [
+    "환경설정 → 일반 설정 → 언어에서 원하는 언어를 고르세요. 언어 이름은 언제나 그 언어로 표시됩니다.",
+    "Open Preferences, then General and Language. Choose your language by its native name."
+  ],
+  "usageTerms": [
+    "개인, 관공서, 학교, 회사 등 누구나 어디서나 무료로 사용할 수 있습니다. 업무와 영리 활동에 사용하거나 프로그램을 무료로 공유할 수 있습니다. 프로그램 자체의 유료 판매 및 재판매는 금지합니다.",
+    "Anyone, including individuals, public agencies, schools and companies, may use this program anywhere at no charge, including for business and commercial work. You may share it free of charge. Selling or reselling the program itself is prohibited."
+  ],
+  "localFonts": [
+    "내 컴퓨터 글꼴",
+    "Computer fonts"
+  ],
+  "openFontFile": [
+    "글꼴 파일 열기",
+    "Open font file"
+  ],
+  "fontListFallback": [
+    "글꼴 목록을 열 수 없습니다. 글꼴 파일을 선택해 주세요.",
+    "Font list unavailable. Choose a font file."
+  ],
+  "fontFileError": [
+    "이 글꼴 파일을 읽을 수 없습니다.",
+    "Could not read this font file."
+  ],
+  "helpLocalBubble": [
+    "글씨체에서 PC에 설치된 글꼴을 고르세요. 브라우저에서는 ‘내 컴퓨터 글꼴’을 누르고 허용하거나 글꼴 파일을 여세요. 레이어나 사진 속 말풍선을 선택한 뒤 Delete를 누르거나 우클릭하여 삭제할 수 있습니다.",
+    "Choose an installed font under Typeface. In the browser, choose Computer fonts and allow access, or open a font file. Select a layer or a bubble on the photo and press Delete, or right-click it to delete it."
+  ]
+}
