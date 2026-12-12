@@ -1,7 +1,7 @@
 {
   "name": "ongi-image-viewer",
   "productName": "ONGI Image Viewer",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "private": true,
   "description": "ONGI image viewer and photo editor",
   "main": "main.cjs",

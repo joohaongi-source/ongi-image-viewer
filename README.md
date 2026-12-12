@@ -16,6 +16,7 @@
 - **Vibe Coding & Design Ready**: Inspect UI mockups at 1:1 pixel zoom, toggle transparency checkerboard grid, add quick callout bubbles, crop by exact aspect ratios (`1:1`, `16:9`, `9:16`, `4:5`, `4:3`), resize by pixel dimensions, and copy/export cleanly.
 - **Detachable Independent Tool Windows**: Open View, Edit/Crop, Filters, Bubbles, Print, Save, and Settings as separate floating windows — ideal for multi-monitor setups and Live Coding demos.
 - **18 Built-in Languages & 5 Color Themes**: Switch across **18 languages** and 5 color themes (`Light`, `Dark`, `Blue`, `Green`, `Warm`) instantly without restarting.
+- **Animated GIF Playback**: Play animated GIFs smoothly at native speed with zoom, pan, and live color filters.
 - **Runs Anywhere**: Available as both a **Windows Desktop Installer (`.exe`)** and a **single-file offline Browser Edition (`.html`)**.
 
 ---
@@ -34,8 +35,8 @@
 ## Download & Run
 
 Go to [**Releases**](https://github.com/joohaongi-source/ongi-image-viewer/releases):
-- **Windows Desktop App**: Download **`ONGI-Image-Viewer-0.2.10.exe`** and run the installer.
-- **Instant Browser Edition (No Install)**: Download **`ONGI-Image-Viewer-0.2.10.html`** and double-click to open in Chrome, Edge, or Whale.
+- **Windows Desktop App**: Download **`ONGI-Image-Viewer-0.2.11.exe`** and run the installer.
+- **Instant Browser Edition (No Install)**: Download **`ONGI-Image-Viewer-0.2.11.html`** and double-click to open in Chrome, Edge, or Whale.
 
 ---
 

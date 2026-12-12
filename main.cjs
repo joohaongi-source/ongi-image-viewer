@@ -2,7 +2,7 @@ const execFileAsync = require('node:util').promisify(require('node:child_process
 const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
 const { readFile, readdir, stat } = require('node:fs/promises');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
+const { fileURLToPath, pathToFileURL } = require('node:url');
 const { defaultAppsUrl, mimeTypes, updateFileAssociations } = require('./file-associations.cjs');
 
 const imageType = (filename) => mimeTypes[path.extname(filename).toLowerCase()];
@@ -80,10 +80,33 @@ function createWindow() {
   viewerContents.on('did-start-navigation', (details) => {
     if (details.isMainFrame) viewerReady = false;
   });
+  const sameLocalFile = (candidateUrl, targetPath) => {
+    try {
+      const a = path.resolve(fileURLToPath(candidateUrl));
+      const b = path.resolve(targetPath);
+      return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+    } catch { return false; }
+  };
   viewerContents.setWindowOpenHandler(({url,frameName,referrer}) => {
-    const viewerURL=pathToFileURL(path.join(__dirname,'app-pages','ONGI_Image_Viewer_Studio.html')).href;
-    if(viewerContents.getURL()!==pathToFileURL(path.join(__dirname,'studio.html')).href||url!=='about:blank'||(referrer?.url && referrer.url!==viewerURL)||!/^ongi-tool-(edit|filter|view|settings|bubble|rename|favorites|print|save|help)$/.test(frameName))return {action:'deny'};
-    return {action:'allow',overrideBrowserWindowOptions:{parent:window,resizable:true,autoHideMenuBar:true,minWidth:265,minHeight:180,backgroundColor:'#1d2324',webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,preload:undefined}}};
+    const shellPath = path.join(__dirname, 'studio.html');
+    const viewerPath = path.join(__dirname, 'app-pages', 'ONGI_Image_Viewer_Studio.html');
+    const allowedOrigin = sameLocalFile(viewerContents.getURL(), shellPath)
+      && (!referrer?.url || sameLocalFile(referrer.url, viewerPath) || sameLocalFile(referrer.url, shellPath));
+    if (!allowedOrigin || url !== 'about:blank' || !/^ongi-tool-(edit|filter|view|settings|bubble|rename|favorites|print|save|help)$/.test(frameName)) {
+      return { action: 'deny' };
+    }
+    return {
+      action: 'allow',
+      overrideBrowserWindowOptions: {
+        parent: window,
+        resizable: true,
+        autoHideMenuBar: true,
+        minWidth: 265,
+        minHeight: 180,
+        backgroundColor: '#1d2324',
+        webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, preload: undefined }
+      }
+    };
   });
   viewerContents.on('did-create-window',child=>{
     child.webContents.setWindowOpenHandler(()=>({action:'deny'}));

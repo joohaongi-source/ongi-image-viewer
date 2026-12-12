@@ -5554,6 +5554,7 @@ SOFTWARE.
 
           <!-- 메인 렌더링 캔버스 -->
           <canvas id="viewer-canvas" class="hidden shadow-2xl transition-transform duration-75"></canvas>
+          <img id="viewer-gif" alt="" class="hidden shadow-2xl pointer-events-none select-none" style="position:absolute;left:50%;top:50%;max-width:none;max-height:none;">
 
           <!-- 크롭 인터랙티브 오버레이 박스 -->
           <div id="crop-overlay" class="hidden absolute border-2 border-studio-accent bg-studio-accent/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.58)] cursor-move z-10">
@@ -6904,6 +6905,8 @@ SOFTWARE.
       // =========================================================
       async function decodeImageFile(file, sourceId) {
         const url = URL.createObjectURL(file);
+        const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
+        let keepUrl = false;
         try {
           const image = new Image();
           image.src = url;
@@ -6913,15 +6916,17 @@ SOFTWARE.
           originalCanvas.width = image.naturalWidth;
           originalCanvas.height = image.naturalHeight;
           originalCanvas.getContext('2d').drawImage(image, 0, 0);
+          originalCanvas._isOriginal = true;
+          keepUrl = isGif;
 
           return {
             id: Date.now() + Math.random(), sourceId, name: file.name, sizeStr: formatBytes(file.size),
-            originalCanvas, currentCanvas: originalCanvas
+            originalCanvas, currentCanvas: originalCanvas, animatedUrl: isGif ? url : null
           };
         } catch {
           return null;
         } finally {
-          URL.revokeObjectURL(url);
+          if (!keepUrl) URL.revokeObjectURL(url);
         }
       }
 
@@ -7002,6 +7007,9 @@ SOFTWARE.
           syncBubbleEditorUI();
           els.emptyDropzone.classList.remove('hidden');
           els.viewerCanvas.classList.add('hidden');
+          els.viewerCanvas.style.opacity = '';
+          const gifEmpty = document.getElementById('viewer-gif');
+          if (gifEmpty) { gifEmpty.classList.add('hidden'); gifEmpty.removeAttribute('src'); delete gifEmpty.dataset.gifUrl; }
           els.metaBadge.classList.add('hidden');
           els.btnPrevImg.classList.add('hidden');
           els.btnNextImg.classList.add('hidden');
@@ -7114,6 +7122,26 @@ SOFTWARE.
         canvas.style.width = `${dispW}px`;
         canvas.style.height = `${dispH}px`;
         canvas.style.transform = `translate(${state.panX}px, ${state.panY}px)`;
+        const gifLayer = document.getElementById('viewer-gif');
+        if (gifLayer) {
+          const gifFilter = freeViewer.filters.valuesFor(item);
+          const showGif = Boolean(item.animatedUrl && item.currentCanvas._isOriginal && !state.cropActive && !(item.bubbles && item.bubbles.length) && !gifFilter.sharpen);
+          if (showGif) {
+            if (gifLayer.dataset.gifUrl !== item.animatedUrl) {
+              gifLayer.src = item.animatedUrl;
+              gifLayer.dataset.gifUrl = item.animatedUrl;
+            }
+            gifLayer.style.width = `${dispW}px`;
+            gifLayer.style.height = `${dispH}px`;
+            gifLayer.style.transform = `translate(-50%, -50%) translate(${state.panX}px, ${state.panY}px)`;
+            gifLayer.style.filter = freeViewer.filters.css(gifFilter);
+            gifLayer.classList.remove('hidden');
+            canvas.style.opacity = '0';
+          } else {
+            gifLayer.classList.add('hidden');
+            canvas.style.opacity = '';
+          }
+        }
 
         els.metaIndex.textContent = `${state.currentIndex + 1} / ${state.images.length}`;
         els.metaFilename.textContent = item.name;
@@ -7252,6 +7280,10 @@ SOFTWARE.
         state.panX = event.clientX - panPointer.x;
         state.panY = event.clientY - panPointer.y;
         els.viewerCanvas.style.transform = 'translate(' + state.panX + 'px, ' + state.panY + 'px)';
+        const gifLayer = document.getElementById('viewer-gif');
+        if (gifLayer && !gifLayer.classList.contains('hidden')) {
+          gifLayer.style.transform = 'translate(-50%, -50%) translate(' + state.panX + 'px, ' + state.panY + 'px)';
+        }
       });
       els.viewerCanvas.addEventListener('lostpointercapture', () => { panPointer = null; });
 
@@ -7438,6 +7470,7 @@ SOFTWARE.
           thumbnailCacheBytes -= cached.size;
           thumbnailCache.delete(removed.id);
         }
+        if (removed.animatedUrl) URL.revokeObjectURL(removed.animatedUrl);
         state.images.splice(state.currentIndex, 1);
         selectImage(Math.min(state.currentIndex, state.images.length - 1));
         showToast(`'${removedName}' 이미지가 목록에서 삭제되었습니다.`);
@@ -8078,6 +8111,7 @@ SOFTWARE.
         const item = state.images[state.currentIndex];
         freeViewer.addUndo(item);
         item.currentCanvas = cloneCanvas(item.originalCanvas);
+        item.currentCanvas._isOriginal = true;
         state.cropActive = false; els.cropOverlay.classList.add('hidden');
         els.resizeW.value = item.currentCanvas.width; els.resizeH.value = item.currentCanvas.height;
         renderMainViewport(); renderFilmstrip();
@@ -8395,11 +8429,12 @@ SOFTWARE.
         }
         function persist() { try { localStorage.setItem(preferenceKey, JSON.stringify(saved)); } catch {} }
 // 이름 없는 하위 메뉴도 의미가 고정된 속성으로 식별한다. 표시 순서나 번역 문구를 저장 키로 쓰지 않는다.
+// 툴바 설정(도구 선택)에는 보기·편집·크롭·감성필터의 실사용 도구만 노출한다.
 const mappedIds=new Set(Object.values(favoriteActions));
-const actionAttributes=['crop-ratio','settings-page','ptab','pmode','pgrid','palign','close-panel'];
-for(const node of document.querySelectorAll('button,summary')){
-  if(node.closest('#favorite-toolbar,#top-favorites,#favorite-options') || node.matches('[data-command],[data-filter-preset]'))continue;
-  const container=node.closest('[data-floating],dialog,#print-modal,#save-modal,form');
+const actionAttributes=['crop-ratio'];
+for(const node of document.querySelectorAll('#free-view button, #free-edit button, #free-filter button')){
+  if(node.hasAttribute('data-close-panel') || node.matches('[data-command],[data-filter-preset]'))continue;
+  const container=node.closest('[data-floating]');
   const attr=actionAttributes.find(name=>node.hasAttribute('data-'+name));
   const token=node.id || (attr ? attr+'-'+(node.getAttribute('data-'+attr)||container?.id) :
     node.dataset.i18n && (container?.id || 'root')+'-'+node.dataset.i18n);
@@ -8407,7 +8442,7 @@ for(const node of document.querySelectorAll('button,summary')){
   if(!node.id)node.id='command-'+token;
   const key='menu-'+token;favoriteActions[key]=node.id;
   const caption=node.getAttribute('aria-label') || node.textContent.trim();
-  const section=node.closest('[data-floating]')?.dataset.floating || (node.closest('#print-modal')?'print':node.closest('#save-modal')?'save':null);
+  const section=container?.dataset.floating || null;
   const langPair=strings[node.dataset.i18n] || [caption,translations.get(caption)||caption];
   strings[key]=section && strings[section] ? langPair.map((name,i)=>strings[section][i]+' · '+name) : langPair;
 }
@@ -8717,9 +8752,15 @@ function openToolWindow(kind) {
   const [desiredWidth,desiredHeight]=sizes[kind];
   const width=Math.min(desiredWidth,Math.max(200,screen.availWidth-32));
   const height=Math.min(desiredHeight,Math.max(180,screen.availHeight-96));
+  const host = (() => { try { return window.top && window.top.outerWidth ? window.top : window; } catch { return window; } })();
   const sx=screen.availLeft||0, sy=screen.availTop||0;
-  const left=Math.max(sx, Math.min(sx+screen.availWidth-width-16,window.screenX+(window.outerWidth-width)/2));
-  const top=Math.max(sy, Math.min(sy+screen.availHeight-height-72,window.screenY+(window.outerHeight-height)/2));
+  const rightSpace = (sx + screen.availWidth) - (host.screenX + host.outerWidth);
+  const leftSpace = host.screenX - sx;
+  const rawLeft = rightSpace >= width + 12 ? host.screenX + host.outerWidth + 12
+    : leftSpace >= width + 12 ? host.screenX - width - 12
+    : sx + screen.availWidth - width - 20;
+  const left=Math.max(sx, Math.min(sx+screen.availWidth-width-12, rawLeft));
+  const top=Math.max(sy, Math.min(sy+screen.availHeight-height-48, host.screenY + 48));
   const child=window.open('about:blank',freeDesktop?'ongi-tool-'+kind:'_blank',
     'popup=yes,resizable=yes,width='+width+',height='+height+',left='+Math.round(left)+',top='+Math.round(top));
   if(!child)return false;
@@ -8797,6 +8838,9 @@ window.addEventListener('pagehide',()=>{for(const tool of detached.values())tool
           btnClearList.addEventListener('click', () => {
             if (!state.images.length) return;
             if (state.settings.preferences.confirmDelete && !confirm(activeText('불러온 이미지 목록을 모두 비울까요?', 'Clear all photos from the list?'))) return;
+            for (const item of state.images) {
+              if (item.animatedUrl) URL.revokeObjectURL(item.animatedUrl);
+            }
             thumbnailCache.clear();
             thumbnailCacheBytes = 0;
             state.images.length = 0;
@@ -8805,6 +8849,11 @@ window.addEventListener('pagehide',()=>{for(const tool of detached.values())tool
           });
         }
         const standalone=find('free-independent');
+        if (freeDesktop && !saved.independentToolsRevision) {
+          saved.independentTools = true;
+          saved.independentToolsRevision = 1;
+          persist();
+        }
         standalone.checked=saved.independentTools!==false;
         standalone.onchange=()=>{
           saved.independentTools=standalone.checked;persist();

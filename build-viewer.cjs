@@ -191,6 +191,99 @@ function buildViewer(native) {
   page = replace(page, "<span id=\"settings-last-saved\">저장 기록 없음</span>", "<bdi id=\"settings-last-saved\">저장 기록 없음</bdi>");
   page = replace(page, "new Date().toLocaleDateString('ko-KR')", "new Date().toLocaleDateString([document.documentElement.lang, 'en'])");
   page = replace(page, 'px ${b.font}', 'px ${CSS.escape(b.font)}');
+  // 움직이는 GIF 재생 지원: 원본 기하·무말풍선·무샤픈 상태일 때 네이티브 GIF 애니메이션을 뷰포트에 동기화한다.
+  page = replace(
+    page,
+    '<canvas id="viewer-canvas" class="hidden shadow-2xl transition-transform duration-75"></canvas>',
+    '<canvas id="viewer-canvas" class="hidden shadow-2xl transition-transform duration-75"></canvas>\n          <img id="viewer-gif" alt="" class="hidden shadow-2xl pointer-events-none select-none" style="position:absolute;left:50%;top:50%;max-width:none;max-height:none;">'
+  );
+  page = replace(
+    page,
+    `        const url = URL.createObjectURL(file);
+        try {
+          const image = new Image();
+          image.src = url;
+          await image.decode();
+
+          const originalCanvas = document.createElement('canvas');
+          originalCanvas.width = image.naturalWidth;
+          originalCanvas.height = image.naturalHeight;
+          originalCanvas.getContext('2d').drawImage(image, 0, 0);
+
+          return {
+            id: Date.now() + Math.random(), sourceId, name: file.name, sizeStr: formatBytes(file.size),
+            originalCanvas, currentCanvas: originalCanvas
+          };
+        } catch {
+          return null;
+        } finally {
+          URL.revokeObjectURL(url);
+        }`,
+    `        const url = URL.createObjectURL(file);
+        const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name);
+        let keepUrl = false;
+        try {
+          const image = new Image();
+          image.src = url;
+          await image.decode();
+
+          const originalCanvas = document.createElement('canvas');
+          originalCanvas.width = image.naturalWidth;
+          originalCanvas.height = image.naturalHeight;
+          originalCanvas.getContext('2d').drawImage(image, 0, 0);
+          originalCanvas._isOriginal = true;
+          keepUrl = isGif;
+
+          return {
+            id: Date.now() + Math.random(), sourceId, name: file.name, sizeStr: formatBytes(file.size),
+            originalCanvas, currentCanvas: originalCanvas, animatedUrl: isGif ? url : null
+          };
+        } catch {
+          return null;
+        } finally {
+          if (!keepUrl) URL.revokeObjectURL(url);
+        }`
+  );
+  page = replace(
+    page,
+    "        item.currentCanvas = cloneCanvas(item.originalCanvas);",
+    "        item.currentCanvas = cloneCanvas(item.originalCanvas);\n        item.currentCanvas._isOriginal = true;"
+  );
+  page = replace(
+    page,
+    "          els.viewerCanvas.classList.add('hidden');",
+    "          els.viewerCanvas.classList.add('hidden');\n          els.viewerCanvas.style.opacity = '';\n          const gifEmpty = document.getElementById('viewer-gif');\n          if (gifEmpty) { gifEmpty.classList.add('hidden'); gifEmpty.removeAttribute('src'); delete gifEmpty.dataset.gifUrl; }"
+  );
+  page = replace(
+    page,
+    "        canvas.style.transform = `translate(${state.panX}px, ${state.panY}px)`;",
+    `        canvas.style.transform = \`translate(\${state.panX}px, \${state.panY}px)\`;
+        const gifLayer = document.getElementById('viewer-gif');
+        if (gifLayer) {
+          const gifFilter = freeViewer.filters.valuesFor(item);
+          const showGif = Boolean(item.animatedUrl && item.currentCanvas._isOriginal && !state.cropActive && !(item.bubbles && item.bubbles.length) && !gifFilter.sharpen);
+          if (showGif) {
+            if (gifLayer.dataset.gifUrl !== item.animatedUrl) {
+              gifLayer.src = item.animatedUrl;
+              gifLayer.dataset.gifUrl = item.animatedUrl;
+            }
+            gifLayer.style.width = \`\${dispW}px\`;
+            gifLayer.style.height = \`\${dispH}px\`;
+            gifLayer.style.transform = \`translate(-50%, -50%) translate(\${state.panX}px, \${state.panY}px)\`;
+            gifLayer.style.filter = freeViewer.filters.css(gifFilter);
+            gifLayer.classList.remove('hidden');
+            canvas.style.opacity = '0';
+          } else {
+            gifLayer.classList.add('hidden');
+            canvas.style.opacity = '';
+          }
+        }`
+  );
+  page = replace(
+    page,
+    "        state.images.splice(state.currentIndex, 1);",
+    "        if (removed.animatedUrl) URL.revokeObjectURL(removed.animatedUrl);\n        state.images.splice(state.currentIndex, 1);"
+  );
   return designPage(page);
 }
 function popup(id, title, content) {
@@ -198,7 +291,7 @@ function popup(id, title, content) {
 }
 fs.mkdirSync(path.join(output, 'app-pages'), { recursive: true });
 save('app-pages/ONGI_Image_Viewer_Studio.html', buildViewer(true));
-save('ONGI-Image-Viewer-0.2.10.html', buildViewer(false));
+save('ONGI-Image-Viewer-0.2.11.html', buildViewer(false));
 
 function buildManual() {
   const fragment = slice(source('toolbar.html'), '<div class="manual-sections">', '</dialog>').trim();

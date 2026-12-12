@@ -86,7 +86,7 @@ async function main() {
     await send('Runtime.enable');
     await send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
     if (native) await send('Page.reload');
-    if (!native) await send('Page.navigate',{url:pathToFileURL(path.join(root,'ONGI-Image-Viewer-0.2.10.html')).href});
+    if (!native) await send('Page.navigate',{url:pathToFileURL(path.join(root,'ONGI-Image-Viewer-0.2.11.html')).href});
     try { await until(() => run("d?.querySelectorAll('[data-favorite]').length"),'toolbar initialized'); } catch (e) { throw new Error(e.message + ': ' + errors.join('\n'), {cause:e}); }
     await send('Emulation.setDeviceMetricsOverride',{width:1366,height:768,deviceScaleFactor:1,mobile:false});
     if(process.env.ONGI_TOOLBAR_CHECK){await require("./tests/toolbar-checks.cjs")({assert,run,action,until,wait,send,root,path,fs,native,once,port,errors});return;}

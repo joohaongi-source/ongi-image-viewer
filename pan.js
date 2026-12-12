@@ -44,5 +44,9 @@
         state.panX = event.clientX - panPointer.x;
         state.panY = event.clientY - panPointer.y;
         els.viewerCanvas.style.transform = 'translate(' + state.panX + 'px, ' + state.panY + 'px)';
+        const gifLayer = document.getElementById('viewer-gif');
+        if (gifLayer && !gifLayer.classList.contains('hidden')) {
+          gifLayer.style.transform = 'translate(-50%, -50%) translate(' + state.panX + 'px, ' + state.panY + 'px)';
+        }
       });
       els.viewerCanvas.addEventListener('lostpointercapture', () => { panPointer = null; });

@@ -119,11 +119,12 @@
         }
         function persist() { try { localStorage.setItem(preferenceKey, JSON.stringify(saved)); } catch {} }
 // 이름 없는 하위 메뉴도 의미가 고정된 속성으로 식별한다. 표시 순서나 번역 문구를 저장 키로 쓰지 않는다.
+// 툴바 설정(도구 선택)에는 보기·편집·크롭·감성필터의 실사용 도구만 노출한다.
 const mappedIds=new Set(Object.values(favoriteActions));
-const actionAttributes=['crop-ratio','settings-page','ptab','pmode','pgrid','palign','close-panel'];
-for(const node of document.querySelectorAll('button,summary')){
-  if(node.closest('#favorite-toolbar,#top-favorites,#favorite-options') || node.matches('[data-command],[data-filter-preset]'))continue;
-  const container=node.closest('[data-floating],dialog,#print-modal,#save-modal,form');
+const actionAttributes=['crop-ratio'];
+for(const node of document.querySelectorAll('#free-view button, #free-edit button, #free-filter button')){
+  if(node.hasAttribute('data-close-panel') || node.matches('[data-command],[data-filter-preset]'))continue;
+  const container=node.closest('[data-floating]');
   const attr=actionAttributes.find(name=>node.hasAttribute('data-'+name));
   const token=node.id || (attr ? attr+'-'+(node.getAttribute('data-'+attr)||container?.id) :
     node.dataset.i18n && (container?.id || 'root')+'-'+node.dataset.i18n);
@@ -131,7 +132,7 @@ for(const node of document.querySelectorAll('button,summary')){
   if(!node.id)node.id='command-'+token;
   const key='menu-'+token;favoriteActions[key]=node.id;
   const caption=node.getAttribute('aria-label') || node.textContent.trim();
-  const section=node.closest('[data-floating]')?.dataset.floating || (node.closest('#print-modal')?'print':node.closest('#save-modal')?'save':null);
+  const section=container?.dataset.floating || null;
   const langPair=strings[node.dataset.i18n] || [caption,translations.get(caption)||caption];
   strings[key]=section && strings[section] ? langPair.map((name,i)=>strings[section][i]+' · '+name) : langPair;
 }
@@ -441,9 +442,15 @@ function openToolWindow(kind) {
   const [desiredWidth,desiredHeight]=sizes[kind];
   const width=Math.min(desiredWidth,Math.max(200,screen.availWidth-32));
   const height=Math.min(desiredHeight,Math.max(180,screen.availHeight-96));
+  const host = (() => { try { return window.top && window.top.outerWidth ? window.top : window; } catch { return window; } })();
   const sx=screen.availLeft||0, sy=screen.availTop||0;
-  const left=Math.max(sx, Math.min(sx+screen.availWidth-width-16,window.screenX+(window.outerWidth-width)/2));
-  const top=Math.max(sy, Math.min(sy+screen.availHeight-height-72,window.screenY+(window.outerHeight-height)/2));
+  const rightSpace = (sx + screen.availWidth) - (host.screenX + host.outerWidth);
+  const leftSpace = host.screenX - sx;
+  const rawLeft = rightSpace >= width + 12 ? host.screenX + host.outerWidth + 12
+    : leftSpace >= width + 12 ? host.screenX - width - 12
+    : sx + screen.availWidth - width - 20;
+  const left=Math.max(sx, Math.min(sx+screen.availWidth-width-12, rawLeft));
+  const top=Math.max(sy, Math.min(sy+screen.availHeight-height-48, host.screenY + 48));
   const child=window.open('about:blank',freeDesktop?'ongi-tool-'+kind:'_blank',
     'popup=yes,resizable=yes,width='+width+',height='+height+',left='+Math.round(left)+',top='+Math.round(top));
   if(!child)return false;
@@ -521,6 +528,9 @@ window.addEventListener('pagehide',()=>{for(const tool of detached.values())tool
           btnClearList.addEventListener('click', () => {
             if (!state.images.length) return;
             if (state.settings.preferences.confirmDelete && !confirm(activeText('불러온 이미지 목록을 모두 비울까요?', 'Clear all photos from the list?'))) return;
+            for (const item of state.images) {
+              if (item.animatedUrl) URL.revokeObjectURL(item.animatedUrl);
+            }
             thumbnailCache.clear();
             thumbnailCacheBytes = 0;
             state.images.length = 0;
@@ -529,6 +539,11 @@ window.addEventListener('pagehide',()=>{for(const tool of detached.values())tool
           });
         }
         const standalone=find('free-independent');
+        if (freeDesktop && !saved.independentToolsRevision) {
+          saved.independentTools = true;
+          saved.independentToolsRevision = 1;
+          persist();
+        }
         standalone.checked=saved.independentTools!==false;
         standalone.onchange=()=>{
           saved.independentTools=standalone.checked;persist();
